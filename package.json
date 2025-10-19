@@ -1,0 +1,42 @@
+{
+  "name": "polars-manifest-hub",
+  "version": "2.0.0",
+  "description": "Polars MANIFEST HUB - Check and download game manifests by Steam AppID",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+	"obfuscate": "javascript-obfuscator ./ --output ./dist --exclude node_modules",
+    "open": "start index.html",
+    "browser": "start index.html",
+    "dist": "electron-builder"
+  },
+  "keywords": ["steam", "manifest", "gaming", "hub"],
+  "author": "Polars",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.2.0",
+    "electron-builder": "^24.6.3"
+  },
+  "dependencies": {
+    "firebase-admin": "^11.10.1",
+    "node-machine-id": "^1.1.12",
+    "electron-log": "^4.4.1",
+    "electron-fetch": "^1.9.1"
+  },
+  "build": {
+    "appId": "com.polars.manifesthub",
+    "productName": "Polars Manifest Hub",
+    "win": {
+      "target": "nsis",
+      "icon": "icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "**/*"
+    ]
+  }
+}
